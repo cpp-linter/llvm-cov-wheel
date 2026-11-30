@@ -1,0 +1,49 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "llvm-cov"
+description = "llvm-cov and llvm-profdata, LLVM's code coverage tools, packaged as Python wheels"
+readme = "README.md"
+license = "Apache-2.0 WITH LLVM-exception"
+# Staged from the static binaries release by hatch_build.py during the build.
+license-files = ["upstream/LICENSE.TXT"]
+authors = [{ name = "The LLVM project" }]
+maintainers = [{ name = "Xianpeng Shen", email = "xianpeng.shen@gmail.com" }]
+keywords = ["llvm", "llvm-cov", "llvm-profdata", "coverage", "clang", "c", "c++"]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Developers",
+    "Operating System :: MacOS",
+    "Operating System :: Microsoft :: Windows",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: C",
+    "Programming Language :: C++",
+    "Topic :: Software Development :: Quality Assurance",
+    "Topic :: Software Development :: Testing",
+]
+# The version is the LLVM version, from llvm_version.txt (see hatch_build.py).
+dynamic = ["version"]
+
+[project.urls]
+Documentation = "https://llvm.org/docs/CommandGuide/llvm-cov.html"
+"Source-based coverage" = "https://clang.llvm.org/docs/SourceBasedCodeCoverage.html"
+Binaries = "https://github.com/cpp-linter/clang-tools-static-binaries"
+Source = "https://github.com/cpp-linter/llvm-cov-wheel"
+Issues = "https://github.com/cpp-linter/llvm-cov-wheel/issues"
+
+[dependency-groups]
+build = ["build"]
+dev = [{ include-group = "build" }, "pre-commit"]
+
+# hatch_build.py sets the version, downloads and checks the binaries
+# (metadata hook), then puts them into the wheel (build hook).
+[tool.hatch.metadata.hooks.custom]
+
+[tool.hatch.build.targets.wheel]
+# Only the files added by the build hook, plus the license file.
+bypass-selection = true
+core-metadata-version = "2.4"
+
+[tool.hatch.build.targets.wheel.hooks.custom]

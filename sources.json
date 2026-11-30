@@ -1,0 +1,369 @@
+{
+  "comment": "SHA-512 of the files packaged from the cpp-linter/clang-tools-static-binaries releases, from its index.json. Written by `python hatch_build.py update`.",
+  "tools": [
+    "llvm-cov",
+    "llvm-profdata"
+  ],
+  "versions": {
+    "23.1.6": {
+      "tag": "llvm-23.1.6",
+      "license": "4a3325224ec2c86de08cf6f9320f1c95a6de061e45b53841df8fcab755d77341c27e0e064e4330d096b413c4fbb5310362b2f6c9b5c60e907bdceb2ff9b956d0",
+      "files": {
+        "linux-amd64": {
+          "llvm-cov": "6176821e601a557363623325b69d3785c5861bf5eb89c4d860e906be76037c44e6544e2795bd74317e1c90c07215c4fc8b3cf052bac61c192ca154e4da236d88",
+          "llvm-profdata": "3217b9a1e036b1cc3989b962f87bdae5fde10ee0b96195d58e9138678fa10ea5f3488bb10a697a52e168d072131fcc80ea9b04839e5383edf5dd2a69bb612243"
+        },
+        "linux-arm64": {
+          "llvm-cov": "c466bface454d476c2b1cc23f135b7479758884d683ad3325f48a67cef595245e80241eff59203c59bdbd14dc45c472598e7650121969248311e315f4da013b7",
+          "llvm-profdata": "f978152af52d8ca0d40c206244ac4b93b1603111e44ce66d85b769e56f337fbb1bf94f42b18d3cdac4afc4562466d41bd134ef797eda89c36b312ca5626cb934"
+        },
+        "macos-amd64": {
+          "llvm-cov": "31335c9f29341f86e1c16c46d6849d88e379d1b0239905f113db730f0f05ebe5c5d20f24dd596d7807d4c06b8debed24ebadbb00c62a25fb9a82a8f37c43b5ca",
+          "llvm-profdata": "da63460fe59b9e152d2b5ba9c3bceeb6842263682b5286d340a88c12de88587c9f4cae2e4de4379d49f4f5e8e7d4723a6ba2654bad402226b773508090da229c"
+        },
+        "macos-arm64": {
+          "llvm-cov": "2982cc0290520597a90bf1e51bf2d4656e1501333a5644f4690d129060c3d1ad945698bfd4bfedf4d2bfa7ad404392c5fbaebb15f76622b30986a23cbfae7afd",
+          "llvm-profdata": "60802d2db5f43434281cdb12e60895e533aee9d1ee133bec915f20830f4dc1ab378a047e1b83b8f2d55865f7242434f96b662b034a4680058f7c2b285ba0903e"
+        },
+        "windows-amd64": {
+          "llvm-cov": "62be6fde691160d9ec3037fb367b4d5465b1e41e3ae4f9c94febd3888f965d0902ebeb6ac9eac93095347a8a4a1ffb61d177953d81e08a06b628cc9f6db2c4c6",
+          "llvm-profdata": "268b2c90044a1f630d3c786bf078892c8117ab8c313059dfb37033d5141311c7965376281c853266c1d0d09a7b113bd03d7fda7f0158b34f1cb8c9fd6171de47"
+        },
+        "windows-arm64": {
+          "llvm-cov": "a0903841bec9cd2b09ad8506465e7651a4fa272dfd3952a3aafd92fa8c58f02ec3987225ea604ed7d897a1fc1720bfb1ebc961d80a6e40a77535f717f3183200",
+          "llvm-profdata": "f9e22c307b75558fc418dfaa97a9403e3921f9a35ee2e93902c00785aaaadbf288ec239061f73c4f86485f43780adac9b59ae2438307b18008797001587cd2f8"
+        }
+      }
+    },
+    "22.1.8": {
+      "tag": "llvm-22.1.8-4",
+      "license": "4a3325224ec2c86de08cf6f9320f1c95a6de061e45b53841df8fcab755d77341c27e0e064e4330d096b413c4fbb5310362b2f6c9b5c60e907bdceb2ff9b956d0",
+      "files": {
+        "linux-amd64": {
+          "llvm-cov": "b1ba1ab6ca8be83a61c3a260ba45b80282f1b1d400069d46c0741d405a940ebbc9b31a28f3e74d17852d8fe19a7a115fa282523f9d044382bf73b7d7505b13e0",
+          "llvm-profdata": "36617e4a5c0acda02518f177cc7a048a7b77015a0c7a6047245bc4f201db1c9cfeb4bbd34d366ace9ba4f270cc2e12c24282e143af52ef20f0d3008b04075f3d"
+        },
+        "linux-arm64": {
+          "llvm-cov": "9492175160dde4957db232106e4e4edebd1886f083529052cd5255ee241ae2c45f9789285b33d3eb78ca253c18c9db28e467f7e7992170a356e2db8cafea8777",
+          "llvm-profdata": "63ab0a90b195b268e8ffe07f426157d40bd1237b58e312e93341b537e50d9500172d531d05e1b20937c0d27eee04516398044ff634f7f2fa1f9c74bf28f53fc6"
+        },
+        "macos-amd64": {
+          "llvm-cov": "900e64d155c9781658b4c65b6b69e602d1eed1fde79a5577f83e036bebfb8125e9dbd2f8de49d7cc9f1e79676f26c157b2211495649fe29be254766fc30cf513",
+          "llvm-profdata": "44c918e4e4044d0ab89b79aa5bfcb561f22c2e82809f0db08d410fc25ca06cd31e4075dcf28b71b9d0d65c83cce495d0ddd20700c524ec94c208d7e13ab2789d"
+        },
+        "macos-arm64": {
+          "llvm-cov": "c9a1f9a8574fe2897b49b853ca2676260cc0a8aff55cd315a5100bdc1b8d25b2648ff841052bba2f416b222b37cb678196c9028eb73978f85bd2b30ebe63ff91",
+          "llvm-profdata": "d0f83d9c22eae46aae4200e46300953907fb77e866a570ea59c34c345c1dd3d0cf501e669515dbf59544e04bc2dfa04f0899bc462c7846be8d7939f4dc6ef58c"
+        },
+        "windows-amd64": {
+          "llvm-cov": "b71311c05e79095bac66d890cd59168c10d74348820e5cdd7047ea72b57346654b555b2cbfa66849f36e3415760c8a7a243a80041314262b0dcdecbd4bb6290d",
+          "llvm-profdata": "8f794208cff3108b14c10d1c978a7a3126ca4bf6d7af6802584bfdecf030173a1a2e7594e23c6402887fcc964488f3bbd844a8116ab86341c76c8209f015e744"
+        },
+        "windows-arm64": {
+          "llvm-cov": "a71072567188a809ed4e0f302061c21c39b1752c96e6e9a5a3d09c4d538e093304292599a836c0c336f6f204b3d40eafa2e6928e77e3e88eb48cceb9fa2ffdf8",
+          "llvm-profdata": "64aad165d00f88413c849d9ac12092bd4eed13a48b79ef74d8e9e37a250a081c57b8dcf3c5a26ca2676b35e80d48551ef6ace53afa377661d4ada254d5f00ff9"
+        }
+      }
+    },
+    "21.1.8": {
+      "tag": "llvm-21.1.8-2",
+      "license": "4a3325224ec2c86de08cf6f9320f1c95a6de061e45b53841df8fcab755d77341c27e0e064e4330d096b413c4fbb5310362b2f6c9b5c60e907bdceb2ff9b956d0",
+      "files": {
+        "linux-amd64": {
+          "llvm-cov": "6d22cace07692720e35bf4e948e69fea2222db1639f3b78fe34dae37010ff7d08a97425ea3f630d31451e5ec6b43551d227c8cffe79ffd88bf450d05e1ab34cd",
+          "llvm-profdata": "d37cd3502868270adb4ac275ec6a4035a20e988575b9e79abb2d74d7cd24857c674006b1cd196cbdbdcb452e2d3adb73a9a06f69f22309f40b4fe2036e0a962c"
+        },
+        "linux-arm64": {
+          "llvm-cov": "422cd4d4b224c46299d6eba804a661df4359d0b7a2118f4d6c36d892ac12b6cb1a48fd795be61bb21a302bd91b9c1b80bf71f59450e76ed105c1f90435c35ff5",
+          "llvm-profdata": "45ade040b03421fd700a1bfd2dff5afa0c551685e26f1f441d948d4a225bd1c4df38dc934a9cedafa965d53d8dcb41aa46c445d20b61b2e04b1e04189cca20a7"
+        },
+        "macos-amd64": {
+          "llvm-cov": "3e95f1caee1c24e753cc06027ec50502db537952dc47ddc25dcd5f88e5e43b494f0202a3cf8491613e1ea917ef61b546099008df1d7b79b8711981d60cc823d0",
+          "llvm-profdata": "4feb707274c3c5398cc5f59bb38ece4c5032f3346d2058a4d41de5d067a392b2ac0f1560aa8571677a8c37a801f426a7dbb8d5a2e8850f45c06f5f794b26046b"
+        },
+        "macos-arm64": {
+          "llvm-cov": "25ae430b62f787e098a000413cc450e61a6787918a7a455f67c827eb4cb638c30d5a0f56a94d3e60cf32eba06bea579c0d697f02bc5d5fd5f0469899dfd93818",
+          "llvm-profdata": "5297ba551b2454f5c254545ab90830dcf67b6082ff85a08bd2911262103efb35ae0db3f2bf08bd439a989fc76a3a4eb1665745c0a914a30444f498931bff232f"
+        },
+        "windows-amd64": {
+          "llvm-cov": "4c9d3103156c7f5217005d8d083b3651006b592af59aa7efc909a48035c5aa7253a21e03d4c4417ecd6a3ac30d2ab73e667c92a738bace19082d33c2df5945ad",
+          "llvm-profdata": "4b12e8ea943fd06d81b46855101847058e89848d9325a353657891f19970ff8a90a4a04324c5c81ac14211643802cb41134c6bbe1974c791493c0724a403499e"
+        },
+        "windows-arm64": {
+          "llvm-cov": "27031505d3d9198a2ea5433c5434bfe0c3ced85c02e2d00e3994e177220cacac881d4f63ac2da6787a8d9becd854247b6ab7514789e4a636b3cd0e6a137be7fc",
+          "llvm-profdata": "cdce77af2b8ef16b0cc7a7b0406e3b064ae949d8c2ffeef8286609a9997b3238ef7e101e13d9495730a5b001fa3059f9b689bd1163ebf8fa31535d3474ca73db"
+        }
+      }
+    },
+    "20.1.8": {
+      "tag": "llvm-20.1.8-2",
+      "license": "4a3325224ec2c86de08cf6f9320f1c95a6de061e45b53841df8fcab755d77341c27e0e064e4330d096b413c4fbb5310362b2f6c9b5c60e907bdceb2ff9b956d0",
+      "files": {
+        "linux-amd64": {
+          "llvm-cov": "30c42cffdc622d614cdc444f62a85987623440e5fa92fc2f5084e7117bec75fcf3ed2ee5037034c23ec59ae2ad746de36bd5acc8ae25a03fbd17a56e3887c8a0",
+          "llvm-profdata": "6604c397cce3c89ae8dd0da602965e31ce734ca99ded9bea96871ce2a17a821855381bca0e9b3991c649e82b8ca4985374bcc1471f716fdd007fe656f3108218"
+        },
+        "linux-arm64": {
+          "llvm-cov": "1450c9eee73d4f83d3ab8b7b28f4139fb0b3ba940cf9fedc86ddc1ee7754eb9163cf06dbf9df20daa51f940220d02fecc233e9b8a680a4ecb5599429eb7a3b73",
+          "llvm-profdata": "292fd04da39f623988667442554c6e04211933a3abaa79def4c64df62119c331d82a57303da45375ea846c72ec210c4c8565d5323bdf2ae66eb12868c39a81f2"
+        },
+        "macos-amd64": {
+          "llvm-cov": "6f0dbd1288c097dcde2578a0faad97239986522e0aec29cc9fdf1a1c8ff1de3a45e6cd780fde5b8367e591f5c9ce9e2d573cf5f95b324a1af426a35d1a455259",
+          "llvm-profdata": "c4bdb0d209b0fff72f59aab894febcf4976f8b07ffbac8d2dfbd1ee47c8c8ca6fb8ceac4484bd38e9bb72d88b4eb219737e71eb4aa00a0f3daffdd1045273610"
+        },
+        "macos-arm64": {
+          "llvm-cov": "c44f2b425ab694ace14e6ec582e78bf154cc5c305088955a649a057f5c59d8ea114fce78b6783d5142a8663ca15ea644f33cdff79f206f0616c74aafba59b80f",
+          "llvm-profdata": "ab6291ac5e0aae128bcb371032fcb2e531201e5dbdcbea1a8aab2eb91ee7b0e346cb787cf70c1d1c03f95dd70e6a75cf5a054770506c500475cadd599b623ba0"
+        },
+        "windows-amd64": {
+          "llvm-cov": "fe77fce0d127f2ab1772ed7943b3e08c5c7a8163179a924c59b7446f87082bc3f697dcdaecc17db1f7c2c8cb39fe42b053e20ad0c37cb34381b01cb9a9f2e211",
+          "llvm-profdata": "2f5a483b817bf5172b9abfe15eeec4a83951942efd6f28d09cfd2a296ef3b2cd7c01cc263ee3bf53f331e2cd70c10a52c46e556dc0bb9c67c535fb73689aed0d"
+        },
+        "windows-arm64": {
+          "llvm-cov": "4f9cc0603b2428a6a7fea830e285cf67dbad14129a0443b52226809feb94c46b9b0d524e4ea0182fddffb66c5e472e9304dd7508d8d39006fa4c5cfac8f0dbaf",
+          "llvm-profdata": "66254ad29051bfd708acca2d57aeab83b6b17fd6b3b17553f84bd45afac2a78add69a69f97124cf972f8fc111f9442be9192539eed75b0602e4567c7ab8600c8"
+        }
+      }
+    },
+    "19.1.7": {
+      "tag": "llvm-19.1.7-2",
+      "license": "4a3325224ec2c86de08cf6f9320f1c95a6de061e45b53841df8fcab755d77341c27e0e064e4330d096b413c4fbb5310362b2f6c9b5c60e907bdceb2ff9b956d0",
+      "files": {
+        "linux-amd64": {
+          "llvm-cov": "eaeef26584aa30cfa00b7f2a9c4341fb459a3952dc3072a87badc1690acad74f6650ab10fed752579b7ad56f22ddf9168beb6b5626293c47e9fa403b40054ec2",
+          "llvm-profdata": "75002ea55faeb27be9a7bd33f9e4e915f6d4726ad83ab45b908371f4f52fb9b22709903f14af7f2e90987874cecf0ce9d31b585ceb8d7591f263a73684a6cb8a"
+        },
+        "linux-arm64": {
+          "llvm-cov": "3c991b020cf9f17c0859441b9dfdbc5fb5ac2901108f4e0802f766dd225dc81a4d062e4440b7f48703a565603e56cc8396a8eb1e82bebe72da341587fffdb07a",
+          "llvm-profdata": "769bf45154bc9c8379cf2e8d1d7eac7a5823f413790c97426f509230b1a6e1544378159721b51f600e494de1344836a63b94b7e4cc9611fa3ebcc53a4b9ba70e"
+        },
+        "macos-amd64": {
+          "llvm-cov": "7294bbe2783660c4a18465364b99075aa47aaa2669e19f2eac744e85d0e01e27536f3c430db8ccdbc5d98f2b7db9940a63d2af8af6a4b9ea8861e5d85b3ea66e",
+          "llvm-profdata": "8b7d45de09d642dca3a3ad7b68661369a47101d8e3faa13a7d69ddcef1af78c4e44f519b40e740d22699333a98fa734c04fa331bd843ef573a4de7ea80c9c792"
+        },
+        "macos-arm64": {
+          "llvm-cov": "3d5e2861b087b51b3ad7d3d3c327cc35fdfbccb254253a283298ce0e552541b1451c3589772943e8edc2f34647b5c2f975bfe0e7a843bf026e11f143d9e858e6",
+          "llvm-profdata": "893a2b4b7ba977a74a964466628f1af1cdf61dd167964bdc4b3651f167efc8c7a84adeb67cbae494705def52e45e6ae46d4e0fca699fdcb63a30d2116fb17437"
+        },
+        "windows-amd64": {
+          "llvm-cov": "d5e90adbb1b0e2bb8892115eb0b869a417fff6c0672c1d585b5533535f60505c6875c5498a061ba96bf9d01bed752403716393d3b05b798be584128d56c90b32",
+          "llvm-profdata": "54442b1477939644476ee2ae2753eae3ccd129540eea869ad270c99c3d2f657d1c512948c9307351da24c292c839ecb7abf91a6f8bf00c80d84017b998e6bdd5"
+        },
+        "windows-arm64": {
+          "llvm-cov": "265b938aa50a17d52d0c67a56bcce48f710f346f7fbc2fa6727a251a02a35d6ba8dcde59913146b69496fc3f38f6f2e827767ee6968f6e119f54d0d275d7e23c",
+          "llvm-profdata": "c74f4f9a09a1d8281d500758d047d4f700fdc77fcea36edb1fe47b9fa17614fd7310318797e09cd2eb0c044549d8db900ce860fd9ed69d2437a7d528621cb6d6"
+        }
+      }
+    },
+    "18.1.8": {
+      "tag": "llvm-18.1.8-2",
+      "license": "4a3325224ec2c86de08cf6f9320f1c95a6de061e45b53841df8fcab755d77341c27e0e064e4330d096b413c4fbb5310362b2f6c9b5c60e907bdceb2ff9b956d0",
+      "files": {
+        "linux-amd64": {
+          "llvm-cov": "09417a7937a068e5031e91595b373d7e06af3f34e9f9122f8681eebd719fe6e46b00d17be827359975e7c083ceb53cc8ed1f2d76fa0b5d941d9b9aa40c4610c5",
+          "llvm-profdata": "883883ca27cb82d3771248d2dbac80cf0a7115038e922db40c8400a737fcd3d37910e199856301a001bcaacd536d0fc255dacf1ed633db94593a0c9cc0a422a4"
+        },
+        "linux-arm64": {
+          "llvm-cov": "af31fc2c50addc2faf38b1786ee65c8745cbf8d694e157a7e549f6ebda0ec827d00cfe0fd60b52db25c83483308156f2d93f4143616df8be5ee9b27ca40156f9",
+          "llvm-profdata": "49f35c46c9833c00a7655dd0e1d467359923c4f5d81145f90668d48cae593666b737bec37a052bc0b0d790bf426858e45972c5db7b29fa0c9b9eed3287e1a085"
+        },
+        "macos-amd64": {
+          "llvm-cov": "cf293f2a3edf15ca68d313d8d7e9002e039aec4ab6918a76be73d0ae1b7d042435b3bd694acc8a49037420623906f46e02e0669648015a0e9a1d0b63d57401c1",
+          "llvm-profdata": "7c4ba32cc4b51bf5861ee6cbc9cdf78b79ed0aeae5510fff784924d9797c3360835f6f2929086961eccc31f232e95e381737678d64d1cfdfd31d7be9dfe8a714"
+        },
+        "macos-arm64": {
+          "llvm-cov": "99bd4c908ad98720e7d9da835e465234fd2d63278d0feab894ab8544ba024755004bca7ea4977e4e8606e4caa74c9b84bf760c051e2636a9b96a1233c5f322e0",
+          "llvm-profdata": "ca08db671d0367561490318aa833fb5a6ec1a933e431eaedc66e106c0ccea0657040839d39fe5b048d783de8c0abecb1aa9483346b45889fefbdcf39cb317f46"
+        },
+        "windows-amd64": {
+          "llvm-cov": "121dcd2626b9c8940bc3dd0627bbd7c67f7db7d692688dd6884dba1baa1ee3049e87b0fea4de937874df0d82b84c8b544d00a961745dc548d350e17a97700fb9",
+          "llvm-profdata": "85eaf48547700f6f06c998725885b666fb052db5738a3b935078ca648e6ca48961397434822ae335f861ff13240ee5d4be71ac3421d40483ff67af8d0f825f59"
+        },
+        "windows-arm64": {
+          "llvm-cov": "56e2db4afc21157d4a6159858729a2492583b0f97b543b6d9425c610ba1172a0b2b3e093b46bab4c56651d2a3956048c3b92783a7f72ed311d6bc9dc335b1a40",
+          "llvm-profdata": "34eb5eb54cb3c45afbafdb78b1b4974d3721894034e364cb1928bb7e1e99bfc5d9c7e13498d03b3e40b136da2686fd85d846c8d59df21ed88adb5ffe6507ec76"
+        }
+      }
+    },
+    "17.0.6": {
+      "tag": "llvm-17.0.6-3",
+      "license": "4a3325224ec2c86de08cf6f9320f1c95a6de061e45b53841df8fcab755d77341c27e0e064e4330d096b413c4fbb5310362b2f6c9b5c60e907bdceb2ff9b956d0",
+      "files": {
+        "linux-amd64": {
+          "llvm-cov": "63b72aa450b69d1761eb10c0cb62886230ea0caebf08d1c39b06cbe6a67bf5106367c1fccd69a646cfdfc21a290d40780a282c0922432b8f9e4581c1351f0dd8",
+          "llvm-profdata": "7e7a4487c758213610c130b4b6378c0c2111aad0bdb2f12441550850e53c262a455eb15d723dac370724ec8e3cb4d0cb8722cab7027aa511053c3073f2bb1196"
+        },
+        "linux-arm64": {
+          "llvm-cov": "19732ebf391a48f833d7c0180ada5d194c23a61fd33d70e0bbdc8756d49e856cbc00e48615d6208efedc2fda2826c5717f669a4e0e8029967067760dadfa2140",
+          "llvm-profdata": "85c43e3d2c73f3f71cc44a55a616b3af5bf623a510a7c7c3c69d55883a5e732b91f5c7450afec82a03ea37b1e94a91585770c76144caa26df1e6deb3911a31de"
+        },
+        "macos-amd64": {
+          "llvm-cov": "73ff4dc2bfcc709d0d5a374222fc8b18d7e469a449dfa05c520c0bf34c7f8347b3137ed5ea22eb9d967305643876b41651916e244738d0bac7f854f4c63e791c",
+          "llvm-profdata": "d426dbc29ca614cbd654a7a0782b31300edda63f9f7a34b31e14a3472e6ebdbea967684de876c624bcbe040ac6144d8c5e3dd6317c469565de680990e08f3f29"
+        },
+        "macos-arm64": {
+          "llvm-cov": "8e5246432808092c6f8343f49560efa5942d84f1774c60b43ece09ebbe6e2b962e01d7b2b1f3915ed97535ddaecb3b32e7e466431c5b1abbd02febd6f2aab385",
+          "llvm-profdata": "4958f60732c2ff81febf4e65ea8b7af429d64d87a524e6a9cfe0a406dd011ce54c80c2fc9f775489137cee976cf4d8eb748bc0775e4948e12e9071b6fd6f953e"
+        },
+        "windows-amd64": {
+          "llvm-cov": "1b552d99316b5faedbefef54396891f9c522d60db1796d31a487b99e9a0a19af96ef5ec65fb1e7043c01288d78b255db3cc715ecaf662735d1ce0739c62eb239",
+          "llvm-profdata": "ccc1c0517b76e5df5eea5a62ca89417f235957f6783960227d35e5cdb10c0c1cb5691c72bd763fcdd955f0fafa3e09c7385c43e6d00a88d1a99906bb42029900"
+        },
+        "windows-arm64": {
+          "llvm-cov": "c8c5d31cb8540b7703a703db67bd9b9a0a38cb1455233d170988159d7d4b3404c0a24c9c19b212c4cc9f7d399f09213462bf716ca55a4c928be0ca7ec88cb38e",
+          "llvm-profdata": "328dffb1d75e9d38f4d581aecb17a010ca05b1fe702328b502d60fc87aaa1464c2daef0b066342989053e81af443b42dfd5b48f4857a53eeda3346c2e88aee6b"
+        }
+      }
+    },
+    "16.0.6": {
+      "tag": "llvm-16.0.6-2",
+      "license": "4a3325224ec2c86de08cf6f9320f1c95a6de061e45b53841df8fcab755d77341c27e0e064e4330d096b413c4fbb5310362b2f6c9b5c60e907bdceb2ff9b956d0",
+      "files": {
+        "linux-amd64": {
+          "llvm-cov": "f412da17369fed52f8baa53d8f647168db056b5ac0018da7502d6bf80045a58a9ba1ca0596eb8562bd8ab39252d80239ee73469fbf22e4693287c4f9990ef8bf",
+          "llvm-profdata": "845195abb283d7ce455b474ff4493f06f500430bde9c42ccfc15063eed0fcbdd5d1bbde8763926ba8ae6cfccb7c2f7beccdcc98aa1b2c64fb607dd6740c69290"
+        },
+        "linux-arm64": {
+          "llvm-cov": "d3504b71e321961142d532c96700b4022615e51aa8ecb0c341db4b6cb60e3ba3f0a845c2c5d20ae6680ef86588123a58f3cbe1224a79dc8e728c15d71243526f",
+          "llvm-profdata": "75934e0592004abb72f3042499a1a0274e4780f88e9e392b046dbbca0ccde28b3dd42a00b6d82e62885aa309c555f442d97dff3f6a5a1a0ce2473f563b03581e"
+        },
+        "macos-amd64": {
+          "llvm-cov": "b20cbdf52985194d5c1058772a60bb879cfef913b8ebec6613d2f045a7f61527179a33cf2f3af28485f3c62840942d1aa3c7e98f6c765568a39aacb952ccc2bc",
+          "llvm-profdata": "03ab7d82ed7c6742e5994d93b9cda937eebda01bd89528eff32a23ac6f07ab564a2814e245efd05e32156a27ba43411b93019da7923d92ebf32297219d3f9a7d"
+        },
+        "macos-arm64": {
+          "llvm-cov": "949640ab5f9203ce2963e439bfa930fc15cec3128e4f9a56b33c5973b5972bc41e33f6b0fb64d45d8d9baa065bb0fc00d267b6db0b1c9b9fc543b0f8096600d4",
+          "llvm-profdata": "95d7118793b712315a01ab2040ee3824515b277d2b14a788f5ae4ad88d440c78c716c8c9ce3903678c09cd169f8dc349cdecfd5a6a05222fe207be733c6f5708"
+        },
+        "windows-amd64": {
+          "llvm-cov": "4fa7f184aba2f4bd685f05e5bb767dd742583b55e3bb0a86f3bcc9816ef1c794f5b3f006fcbaa31b20d37b093fc3ca115371bf5cdebd23bbc4d8e553d2ec37d2",
+          "llvm-profdata": "4fcb973548b5fe90e02867385062f107a82db46123017aa5f284ea702ffd7b40f182a9f32c873327b81418673c06968f367b644f9b87840f1082400767aa69ca"
+        },
+        "windows-arm64": {
+          "llvm-cov": "3028fb699941c5d3782c84e34dab94ac31ff2fda8513a98396f08191c9916539e8182cf0da47d79132f4926d8ef2f01a60af72e50ba5d807d0b20347cfbd1387",
+          "llvm-profdata": "0cc437d6e00b2ca7f2620d3110270d61f4e1ac7e6313f7c2b3aaa9302ad4afc51120d1a93b155ba576f64c6978ab95605104c4843047f6659a4dbbb1d750dea9"
+        }
+      }
+    },
+    "15.0.7": {
+      "tag": "llvm-15.0.7-2",
+      "license": "4a3325224ec2c86de08cf6f9320f1c95a6de061e45b53841df8fcab755d77341c27e0e064e4330d096b413c4fbb5310362b2f6c9b5c60e907bdceb2ff9b956d0",
+      "files": {
+        "linux-amd64": {
+          "llvm-cov": "073586d2ff9a27b56dea2dfe8d492e337b7ba45408f3e80c1bbc0d571d01e7947b4e2186a044115884205119d90deda95295d437a1b7b6f0f4c1f8be3b42755a",
+          "llvm-profdata": "8a5f6aee498c19c9051ef0a53359e2fe5f872c4caca60194549878f9870d2b97e8b31a9151ee7d1ae2658b61bc2110109948af80c6649c3960ea378917734895"
+        },
+        "linux-arm64": {
+          "llvm-cov": "3e15acded3378df43c8ec39e5f58960981beb4e4b3f42e74ccc5130829759fc20c30f5cc506f3ee9d46fc530aad4ad764cd645d00bb1f45eb6b9a2c644aaa28a",
+          "llvm-profdata": "2272f308dbeb672ab0282d16dbb9ca6c8c475c6b95b83b8672d0406bb2429584450ff70a714982abb23276e828605e910e26fbf6ff207130b887db6c51d0c2bb"
+        },
+        "macos-amd64": {
+          "llvm-cov": "f96bc77bd296d4f8b5f712e2c7d84f7ad84da63f6662c4c7f27d9e297047dbe44b24a595e945dbd5348723cfc9ad85bb828975e9aa96fa2ad6949d94b24ecef1",
+          "llvm-profdata": "cc718c0ed46e7722cef17f38545ce4e13eecad8ee1caadf410623caed21a78c495beb747a09d75c10bac80a4febe8acf5b3a33706a7721b93c2195f195bbd7f6"
+        },
+        "macos-arm64": {
+          "llvm-cov": "cbbc0d930398f9575d4e21bd069a80b559ab3f2ba4d14a2aa46d000a88b0e28c039123753eb83456f48e0092e7fe020f12582f55c93f5551dfca65ea69bb4a21",
+          "llvm-profdata": "595d4b67c1f73f622b23c5f3a7a6c58dd9d1c27773e12f5dcec47b031de37ad5e3b94d2f6cd4358ab3a1de6dd52387eddf1791f7b97b49aac10bb3ad7e728982"
+        },
+        "windows-amd64": {
+          "llvm-cov": "e96f68f5d6eddd8c43025c16e1acb470901797d0b5b748eddcd2144e6089e7e39f388b5ad3377bffd449a80243370c73450bee08834a8cbb0f71fa8488613b21",
+          "llvm-profdata": "9d8e1874d1e343739011e6dbb3a3fc9ace893f2d72037c25c9e128ccc16db9aa30015ea67048d67a01a8e118367d07441c16ccd80cb205b03381091144e42662"
+        },
+        "windows-arm64": {
+          "llvm-cov": "b08585a9d992fe346986461051b0d8c9a2c1be14f708895eab14c6363a355dafb90d7921097ea1d753e17d47d9abd80c2283f23eddee950455dd18bfee8688ba",
+          "llvm-profdata": "e65f3caa2aceeb3f411e770c2e52f375c844db7bb90549632709cd437a584fdb0643d837d43ffe55dfde3cefffa046ab826c40901b6b1e81da01aa359d2cccca"
+        }
+      }
+    },
+    "14.0.6": {
+      "tag": "llvm-14.0.6-2",
+      "license": "4a3325224ec2c86de08cf6f9320f1c95a6de061e45b53841df8fcab755d77341c27e0e064e4330d096b413c4fbb5310362b2f6c9b5c60e907bdceb2ff9b956d0",
+      "files": {
+        "linux-amd64": {
+          "llvm-cov": "1422d7fda8817732c138f38f29a669ba6415a9fde0b1699c5dbbff1e3c6988b8ee2e6825828e8287440b56c18430bf4db2a728a4490d3234cbf4a51b3c59f36a",
+          "llvm-profdata": "1aa2dfbdd2c2f2b86656735bec5c631ee11c8a9cc290fb1d88bcdb25f48049fe2cec6df2e72f71f171b47a12149df568b06a557d78965d687ba1fbf5c5fb8ed8"
+        },
+        "linux-arm64": {
+          "llvm-cov": "36d2cf5989f8e96d9b715e22602ef6e518ea5da1c2725d49e6128aa05e8b1aae9a34878a046b81e4e62f30b2455fc7cb1eeb7e2d28d20fca38de4f62191fb73a",
+          "llvm-profdata": "9a59bf6784bbea4c8b4c2d055ca0963b665911e22a1657f15d9c6189d38378f31fa323ccfcbcd74a9cd1abe0b4161452995f0cf535544a381f215be12e82434a"
+        },
+        "macos-amd64": {
+          "llvm-cov": "274733a878a450b40104b7a47a3874774e9adcb381fcecb8db44860de77f44e5f868b83c8811ba2c47b4cf7633cd739b74817cc7f12edd1e96c508a2f48cf41c",
+          "llvm-profdata": "6744aa8ac2df4ea44d5aaa2fdd819d32fc552527c654d2a70514b0574d998d12f0011c58f3faaa550d09ee95f1f6d102a6824e95a5e2c16fdcdfbbdf45165b4d"
+        },
+        "macos-arm64": {
+          "llvm-cov": "48c8803ab9f20a04ff13efeedbacd9861562d4c628150a7a24d09bd2942b467164f956555748377a80ee2f8e3a1b8e36862e43188055dbd99f60e2cc2bd8c423",
+          "llvm-profdata": "2387ef760bf294ae5e9d2ae7b436a82db36fd424462cfa3941148c5da6f70b9834137f638f3e14aeb6810069f02edccce784cc002663b9f38fa42d33899f0ccb"
+        },
+        "windows-amd64": {
+          "llvm-cov": "4668a744a7dae57f4c640325a70dcfad39d16f5577873b0a46c560209556ac80cd9c660e76f39064a65ac11fdd65bbb1c196f1be709fa642408da9ac5c1337f1",
+          "llvm-profdata": "82ad97a961ab87c8928dcb86e9eeeee9da29782c007c4425c7bc5be612f1fc6f7e67fbd47901f422b5734eeeaa7219dfda0195c19cd87d904b29aca6a5830ce5"
+        },
+        "windows-arm64": {
+          "llvm-cov": "9dc64af117fe0a245912499a6851c0133ceea083ad56a6e6f7066fbe4fb1b7ca8539101bb464ca3e16f2303b84d3455eef858268e56597be4eebfd9f70b2f3e5",
+          "llvm-profdata": "1c36eeb5754a5ca3ad60c3747f1091b3776d73ac24c343e4b99a32281f486132503d429aa7c57b76adfe6dcdc7c082e6f6239086765ce150d09188cb60c0920c"
+        }
+      }
+    },
+    "13.0.1": {
+      "tag": "llvm-13.0.1-2",
+      "license": "4a3325224ec2c86de08cf6f9320f1c95a6de061e45b53841df8fcab755d77341c27e0e064e4330d096b413c4fbb5310362b2f6c9b5c60e907bdceb2ff9b956d0",
+      "files": {
+        "linux-amd64": {
+          "llvm-cov": "b5af74398ba6b194591c5b822a6e1ef55282832aed0a58c6af8f80a52d1c02fad3152e1b1c09160f58a4b541112356d65ffca9d2dfad606e3dfa6553f685686b",
+          "llvm-profdata": "6dfadfdd2470abb102cc6a1495edd6450ba33f6c69296377ce820de0a864b19b0718407f0719b52f1752b86ac8e56dacafe7d61daba0fbaf01fadefa5dcf90a4"
+        },
+        "linux-arm64": {
+          "llvm-cov": "cde2a14e0a7ebe1c921bf3971a5beb748ff1ea24420d3be0e1e9a25c09cadc3f5204f1c83363286235980efb07f188a75b5f50193fb99aec9a5e79ac243d619d",
+          "llvm-profdata": "c38720d9e5ebd4f2c8d5a4e413dcc8fbe676ddbb266bfd9d4f3dad92ee6db099daa43f51fc3e9bfa3a4c0b1a14e71288f82dcc4952997458adef68265bab3e61"
+        },
+        "macos-amd64": {
+          "llvm-cov": "b69437d4c609af1ee2f280f7517ecfa023498fa6b0124508b0c815c752e0e8278675c0e4b238d694bf418bb87a1c0d99a0f9c5ae68411372f8fb24c421894f2a",
+          "llvm-profdata": "531a952dfc60408458424a188e7bdf3efe95c9dbb354aeadff824c3db2d2739fb4d6736cb6a3412d8aefabc155e32b0297f0d8084a9edce3fa38d1666aa0d448"
+        },
+        "macos-arm64": {
+          "llvm-cov": "b15961fdb42c7ba2d9ba6de5af3cd68d46dedd3834cc4d01ed09fd3c13e527953fcdf909780f9fa4c6cbe6f9a26474258f48e08b23d3fa21715c8a9f49f6a264",
+          "llvm-profdata": "93703446065e7e9dca10e8b5a1419a50a239cc898e74714ddf94a59636ef3ade42969ee2804ee59aa46eab2a2a50b17e9be80717795ce3690c85d765d1723d05"
+        },
+        "windows-amd64": {
+          "llvm-cov": "1afa83348033c33cb1996293352a483347c13b4307d42cd88b9875cff0b033673cc7d372657ab766a466d75bd6e7d2898e89a586b8460499bcfd8736675eeda2",
+          "llvm-profdata": "456ac3adb42dcec29e17e5c500ad5176172213fe0eed4ec2e9e80066c8032431532a6701a666959a6f53759a985f0882a9d0d28911da80fe7ab579960f129e5b"
+        },
+        "windows-arm64": {
+          "llvm-cov": "d5fa00b4c3b87b0996e6cd6a93c981fcb03ce089abec985cd9f9034a0887cbc38d181f4555a94b7de1d75db8409264df4db7257f598e479016e804dd014bb028",
+          "llvm-profdata": "4f08205145a2445308b905e1a52caad310ca5ee9e134b8b31ef62275bcae980a0186ef2164498915ef6eea118d0fba5c50c25c7425899eaff5aba29ff8788a21"
+        }
+      }
+    },
+    "12.0.1": {
+      "tag": "llvm-12.0.1-3",
+      "license": "4a3325224ec2c86de08cf6f9320f1c95a6de061e45b53841df8fcab755d77341c27e0e064e4330d096b413c4fbb5310362b2f6c9b5c60e907bdceb2ff9b956d0",
+      "files": {
+        "linux-amd64": {
+          "llvm-cov": "c07762c2a18e17897a55fc710573c98ea42999083eb616a21c3b780f1a32aa06fe63b0d5f1be922dcd7367165660800b8395338d22a40c4bde85a9786b16b81b",
+          "llvm-profdata": "8376346fa5e52bed8209ccac7259f61bb0534cd9d50c3814606681962c08a336efced1b9b0682d102c8154ccdbcd6ac45dc4b56627048cd9af16b18a7a3f44a1"
+        },
+        "linux-arm64": {
+          "llvm-cov": "2b1ce121b3c8e990a435c33f7dae98d0d14c4588617ee83d9219d9f04fb52020a598e027d422bd5677d00524e89df848d43e0337eb6a62dc0b07e34c013839b9",
+          "llvm-profdata": "c0570c2e29659bed8ff3024a5273f97debcdad85b5207ba128cfe84981684d8d5b43688b8cf06a568a10bc111c6bc93687f2f79bb9af34456d2e9d6b23f990a4"
+        },
+        "macos-amd64": {
+          "llvm-cov": "606c4cdba1de6c9c0488e2c48a0b19a6334ccdaefee93dccaacfe2be4a73f96208e029c4ef6db08035e193a75cbcfa9a25f2e66e4969c14e811b510618d2f3f0",
+          "llvm-profdata": "6a122c6fccbcb5586175ef54e8c708f75f7133bbd029e6eaa9521f48a0f777b299b07a91e6281b9d7fae9e0a86ac8e11fc9d7ddd762a98ff1725a3250c712252"
+        },
+        "macos-arm64": {
+          "llvm-cov": "fe8ff56e1dc5ba2a32ce156472006341d7fa178080d8f729bc1936085e43e1c0bf5f1abda8244617c38099e2aacd918250dfc3f20d84709a57510b6d7a1588ea",
+          "llvm-profdata": "c030d73f3a53a4445c833c98951ba6d3051744ec1170e3e4686022119f5b7ac2e2648c5f8c33f3b7c0d5f2a4f818ae8ebaf4b35869ae12c74dfcb5e2fca57fae"
+        },
+        "windows-amd64": {
+          "llvm-cov": "13e40d3fccfee0377ec9603d5ba94f06fdfc39813f5f1ff045a64673566bc085c68554c1e91a5a44c190a0be5b22e4b5265588088e21475424c30ab070968984",
+          "llvm-profdata": "8b70115704e9b57ac3b78b8fd4f82ce97337a9d27f55ed4bd4d7543bda04487a8ded7759ea72dbe9985e5f1c50493c33eba8ea4e477aa4c152bd2d2e28e8bb6d"
+        },
+        "windows-arm64": {
+          "llvm-cov": "d97be9f98cb3535be12e41573991c8b3c0e87981cab2fd3a7b9e64a6b188ba494f2669e110103efc2eab5525d81dc49d1784cc50336b764f5424f275dbbf83c5",
+          "llvm-profdata": "d176aa489e8f0b1c9c94d5ab28116268dab41a7d330ad40fc1cb0796a7713e7ec1d9e05bd75bee3981b571939a6ac7e3a2c92bead69e3cb77e92e6c4f8179893"
+        }
+      }
+    }
+  }
+}

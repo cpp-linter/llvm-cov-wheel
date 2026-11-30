@@ -1,0 +1,19 @@
+version: "0.2"
+language: en
+words:
+  - cpus
+  - fcoverage
+  - FNDA
+  - fprofile
+  - gcov
+  - gcovr
+  - instr
+  - lcov
+  - manylinux
+  - musllinux
+  - ncmds
+  - profdata
+  - profraw
+  - proftext
+  - Shen
+  - Xianpeng

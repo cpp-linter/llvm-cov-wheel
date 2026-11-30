@@ -1,0 +1,69 @@
+name: Monitor LLVM releases
+
+# Check every day whether the clang-tools-static-binaries index has an LLVM
+# release that sources.json does not pin yet. If it has, open a pull request
+# that adds it to sources.json and, when it is newer than llvm_version.txt,
+# makes it the next release.
+
+on:
+  schedule:
+    - cron: "30 8 * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  check:
+    if: github.repository_owner == 'cpp-linter'
+    runs-on: ubuntu-latest
+    permissions:
+      # push the branch and open the pull request
+      contents: write
+      pull-requests: write
+    concurrency:
+      group: update-llvm
+      cancel-in-progress: true
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: "3.x"
+      - name: Add new LLVM releases to sources.json
+        id: update
+        run: |
+          added=$(python hatch_build.py update)
+          if [ -z "$added" ]; then
+            echo "Up to date."
+            exit 0
+          fi
+          echo "Added: $added"
+          current=$(cut -d. -f1-3 llvm_version.txt)
+          newest=$(printf '%s\n' $added "$current" | sort -V | tail -n 1)
+          if [ "$newest" != "$current" ]; then
+            echo "$newest" > llvm_version.txt
+          fi
+          echo "version=$newest" >> "$GITHUB_OUTPUT"
+          echo "added=$(echo $added)" >> "$GITHUB_OUTPUT"
+
+      - name: Open or update the pull request
+        if: steps.update.outputs.version != ''
+        uses: peter-evans/create-pull-request@5f6978faf089d4d20b00c7766989d076bb2fc7f1 # v8.1.1
+        with:
+          token: ${{ github.token }}
+          sign-commits: true
+          branch: update-llvm
+          delete-branch: true
+          commit-message: "feat: package LLVM ${{ steps.update.outputs.added }}"
+          title: "feat: package LLVM ${{ steps.update.outputs.added }}"
+          body: |
+            The [static binaries](https://github.com/cpp-linter/clang-tools-static-binaries/releases)
+            have LLVM ${{ steps.update.outputs.added }}. This pins their SHA-512 in `sources.json`;
+            `llvm_version.txt` is ${{ steps.update.outputs.version }}.
+
+            1. Close and reopen this pull request: GitHub does not start CI on a pull request
+               that a workflow opened. The CI builds and tests the wheels.
+            2. Merge it. The release draft becomes v${{ steps.update.outputs.version }}.
+            3. Publish the [draft release](${{ github.server_url }}/${{ github.repository }}/releases)
+               to upload the wheels to PyPI.

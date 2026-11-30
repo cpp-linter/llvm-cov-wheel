@@ -1,0 +1,218 @@
+name: Test
+
+# Build the wheels from the static binaries, then install and test them on
+# every supported platform. publish.yml calls this workflow before it uploads
+# anything.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      versions:
+        description: "Wheel versions to build, e.g. '21.1.8 22.1.8' (default: llvm_version.txt)"
+        required: false
+        default: ""
+  workflow_call:
+    inputs:
+      versions:
+        description: "Wheel versions to build (default: llvm_version.txt)"
+        type: string
+        required: false
+        default: ""
+    outputs:
+      versions:
+        description: The wheel versions that were built, separated by spaces
+        value: ${{ jobs.build.outputs.versions }}
+
+permissions: {}
+
+jobs:
+  build:
+    name: Build wheels
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    outputs:
+      versions: ${{ steps.versions.outputs.versions }}
+      first: ${{ steps.versions.outputs.first }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: "3.x"
+      - run: python -m pip install --group build
+      - name: Choose the versions
+        id: versions
+        env:
+          VERSIONS: ${{ inputs.versions }}
+        run: |
+          # Accept release tags too: v23.1.6 -> 23.1.6.
+          versions=$(echo ${VERSIONS:-$(cat llvm_version.txt)} | sed -E 's/(^| )v/\1/g')
+          echo "versions=$versions" >> "$GITHUB_OUTPUT"
+          # The tests below install the first one.
+          echo "first=${versions%% *}" >> "$GITHUB_OUTPUT"
+      # Each wheel downloads one version's binaries for one platform and
+      # checks them against sources.json (hatch_build.py).
+      - name: Build the wheels
+        env:
+          VERSIONS: ${{ steps.versions.outputs.versions }}
+        run: |
+          for version in $VERSIONS; do
+            for platform in $(python hatch_build.py platforms); do
+              LLVM_VERSION=$version LLVM_PLATFORM=$platform \
+                python -m build --wheel --outdir dist
+            done
+          done
+      - name: Check distributions
+        run: pipx run twine check --strict dist/*
+      - uses: astral-sh/setup-uv@1c37ad07a6a961277cf70c0d37d6f313000f5884 # v10.3.0
+      # pip accepts every wheel on its own platform (see the test jobs), but
+      # uv has its own rules for platform tags, so check that it picks a wheel
+      # for every supported target too.
+      - name: Check that uv finds a wheel for every platform
+        env:
+          VERSIONS: ${{ steps.versions.outputs.versions }}
+          # The x86_64 macOS binaries declare macOS 15.
+          MACOSX_DEPLOYMENT_TARGET: "15.0"
+        run: |
+          for version in $VERSIONS; do
+            for target in \
+              x86_64-manylinux_2_17 aarch64-manylinux_2_17 \
+              x86_64-unknown-linux-musl aarch64-unknown-linux-musl \
+              x86_64-apple-darwin aarch64-apple-darwin \
+              x86_64-pc-windows-msvc aarch64-pc-windows-msvc
+            do
+              echo "llvm-cov==$version" | uv pip compile --quiet --no-header \
+                --no-index --find-links dist --python-platform "$target" -
+            done
+          done
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: wheels
+          path: dist/
+          if-no-files-found: error
+
+  test:
+    name: Test ${{ matrix.name }}
+    needs: build
+    runs-on: ${{ matrix.os }}
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: Linux x86_64
+            os: ubuntu-latest
+          - name: Linux aarch64
+            os: ubuntu-24.04-arm
+          - name: macOS x86_64
+            os: macos-15-intel
+          - name: macOS arm64
+            os: macos-latest
+          - name: Windows x86_64
+            os: windows-latest
+          - name: Windows ARM64
+            os: windows-11-arm
+    env:
+      VERSION: ${{ needs.build.outputs.first }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: "3.x"
+      - uses: astral-sh/setup-uv@1c37ad07a6a961277cf70c0d37d6f313000f5884 # v10.3.0
+      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        with:
+          name: wheels
+          path: dist
+      - name: Install with pip and test
+        shell: bash
+        run: |
+          python -m venv .venv-pip
+          if [ "$RUNNER_OS" = Windows ]; then bin=.venv-pip/Scripts; else bin=.venv-pip/bin; fi
+          "$bin/python" -m pip install --no-index --find-links dist "llvm-cov==$VERSION"
+          PATH="$PWD/$bin:$PATH" "$bin/python" tests/smoke_test.py --version "$VERSION"
+      - name: Install with uv and test
+        shell: bash
+        run: |
+          uv venv .venv-uv
+          if [ "$RUNNER_OS" = Windows ]; then bin=.venv-uv/Scripts; else bin=.venv-uv/bin; fi
+          uv pip install --python .venv-uv --no-index --find-links dist "llvm-cov==$VERSION"
+          PATH="$PWD/$bin:$PATH" "$bin/python" tests/smoke_test.py --version "$VERSION"
+
+  test-coverage:
+    # The full workflow with a real compiler: build with coverage, run, merge
+    # the raw profile, report. Raw profiles need llvm-profdata of the same
+    # major version as clang, so this builds the wheel for the clang 18 that
+    # Ubuntu 24.04 ships.
+    name: Test coverage with clang 18
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: "3.x"
+      - name: Install clang 18 and its profile runtime
+        run: sudo apt-get install -y --no-install-recommends clang-18 libclang-rt-18-dev
+      - name: Build the LLVM 18 wheel and test it
+        run: |
+          python -m pip install --group build
+          LLVM_VERSION=18.1.8 python -m build --wheel --outdir dist
+          python -m venv .venv
+          .venv/bin/python -m pip install --no-index --find-links dist llvm-cov==18.1.8
+          PATH="$PWD/.venv/bin:$PATH" .venv/bin/python tests/smoke_test.py \
+            --version 18.1.8 --clang clang-18
+
+  test-linux-containers:
+    name: Test ${{ matrix.name }}
+    needs: build
+    runs-on: ${{ matrix.os }}
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: Alpine x86_64 (musl)
+            os: ubuntu-latest
+            image: python:3.13-alpine
+            python: python3
+          - name: Alpine aarch64 (musl)
+            os: ubuntu-24.04-arm
+            image: python:3.13-alpine
+            python: python3
+          - name: manylinux2014 x86_64 (glibc 2.17)
+            os: ubuntu-latest
+            image: quay.io/pypa/manylinux2014_x86_64
+            python: /opt/python/cp312-cp312/bin/python
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        with:
+          name: wheels
+          path: dist
+      - name: Install and test in ${{ matrix.image }}
+        env:
+          IMAGE: ${{ matrix.image }}
+          PYTHON: ${{ matrix.python }}
+          VERSION: ${{ needs.build.outputs.first }}
+        run: |
+          docker run --rm -v "$PWD:/w" -w /w -e PYTHON -e VERSION "$IMAGE" sh -euc '
+            "$PYTHON" -m venv /tmp/venv
+            /tmp/venv/bin/python -m pip install --no-index --find-links dist "llvm-cov==$VERSION"
+            PATH="/tmp/venv/bin:$PATH" /tmp/venv/bin/python tests/smoke_test.py --version "$VERSION"
+          '

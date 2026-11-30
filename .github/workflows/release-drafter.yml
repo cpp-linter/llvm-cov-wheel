@@ -1,0 +1,54 @@
+name: Release Drafter
+
+on:
+  push:
+    branches:
+      - "main"
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  draft-release:
+    permissions:
+      # write permission is required to create a github release
+      contents: write
+      pull-requests: read
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # The release version is the LLVM version in llvm_version.txt,
+      # not one calculated from the PR titles.
+      - name: Generate release notes header
+        id: header
+        run: |
+          version=$(cat llvm_version.txt)
+          llvm=$(echo "$version" | cut -d. -f1-3)
+          tag=$(python3 -c "import json; print(json.load(open('sources.json'))['versions']['$llvm']['tag'])")
+          {
+            echo "version=$version"
+            echo "header<<EOF"
+            echo "Python wheels of \`llvm-cov\` and \`llvm-profdata\` from [LLVM $llvm](https://github.com/llvm/llvm-project/releases/tag/llvmorg-$llvm), repackaged unchanged from the [static binaries release $tag](https://github.com/cpp-linter/clang-tools-static-binaries/releases/tag/$tag)."
+            echo ""
+            echo '```bash'
+            echo "pip install llvm-cov==$version"
+            echo '```'
+            echo ""
+            echo "The wheels are on [PyPI](https://pypi.org/project/llvm-cov/$version/) and attached below."
+            echo ""
+            echo "EOF"
+          } >> "$GITHUB_OUTPUT"
+
+      # Draft your next Release notes as Pull Requests are merged into the default branch
+      - uses: release-drafter/release-drafter@978bb0b30c5ee8cdd332ced253758157150d43f0 # v7.10.0
+        with:
+          commitish: "main"
+          version: ${{ steps.header.outputs.version }}
+          header: ${{ steps.header.outputs.header }}
+          config-name: github:cpp-linter/.github:/.github/release-drafter.yml
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

@@ -1,0 +1,104 @@
+name: Upload Python Package
+
+# Publishing the GitHub release drafted by Release Drafter uploads the wheels
+# of that version to PyPI. Running this workflow by hand on main uploads the
+# wheels of the versions it is given (default: llvm_version.txt) to TestPyPI,
+# or to PyPI with "pypi" checked: that is how the wheels of older LLVM
+# versions in sources.json are published. Both run the full test workflow
+# first.
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      versions:
+        description: "Wheel versions to upload, e.g. '21.1.8 22.1.8' (default: llvm_version.txt)"
+        required: false
+        default: ""
+      pypi:
+        description: "Upload to PyPI instead of TestPyPI"
+        type: boolean
+        default: false
+
+permissions: {}
+
+jobs:
+  test:
+    permissions:
+      contents: read
+    uses: $/.github/workflows/test.yml
+    with:
+      # A release publishes the version of its tag, v23.1.6 -> 23.1.6.
+      versions: ${{ github.event_name == 'release' && github.event.release.tag_name || inputs.versions }}
+
+  publish-testpypi:
+    name: Publish to TestPyPI
+    needs: test
+    if: >-
+      github.event_name == 'workflow_dispatch' && !inputs.pypi &&
+      github.ref == 'refs/heads/main' &&
+      github.repository_owner == 'cpp-linter'
+    runs-on: ubuntu-latest
+    environment:
+      name: testpypi
+      url: https://test.pypi.org/project/llvm-cov/
+    permissions:
+      id-token: write # trusted publishing
+    steps:
+      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        with:
+          name: wheels
+          path: dist
+      - uses: pypa/gh-action-pypi-publish@dc37677b2e1c63e2034f94d8a5b11f265b73ba33 # v1.14.2
+        with:
+          repository-url: https://test.pypi.org/legacy/
+          skip-existing: true
+
+  publish-pypi:
+    name: Publish to PyPI
+    needs: test
+    if: >-
+      github.repository_owner == 'cpp-linter' && (
+        github.event_name == 'release' ||
+        (github.event_name == 'workflow_dispatch' && inputs.pypi &&
+         github.ref == 'refs/heads/main')
+      )
+    runs-on: ubuntu-latest
+    environment:
+      name: pypi
+      url: https://pypi.org/project/llvm-cov/
+    permissions:
+      contents: write # attach the wheels to the release
+      id-token: write # trusted publishing and build provenance attestations
+      attestations: write
+    env:
+      TAG: ${{ github.event.release.tag_name }}
+      VERSIONS: ${{ needs.test.outputs.versions }}
+    steps:
+      - name: Check the release tag
+        if: github.event_name == 'release'
+        run: |
+          if [ "$TAG" != "v$VERSIONS" ]; then
+            echo "::error::Release tag $TAG does not match the built version ($VERSIONS)"
+            exit 1
+          fi
+      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        with:
+          name: wheels
+          path: dist
+      - name: Attest build provenance
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-path: dist/*.whl
+      # Attach the wheels to the release first, so the release has them before
+      # they are on PyPI.
+      - name: Attach the wheels to the release
+        if: github.event_name == 'release'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: gh release upload "$TAG" dist/*.whl --clobber
+      - uses: pypa/gh-action-pypi-publish@dc37677b2e1c63e2034f94d8a5b11f265b73ba33 # v1.14.2
+        with:
+          skip-existing: true
